@@ -59,7 +59,7 @@ export function LoginScreen({ next, linkError }: { next: string; linkError: bool
             <div role="status" className="mt-8 rounded-2xl border border-line bg-surface p-6">
               <h2 className="font-serif text-xl">Revisá tu correo</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Mandamos un enlace a <span className="text-ink">{phase.email}</span>. Abrilo desde este mismo navegador para entrar.
+                Mandamos un enlace a <span className="text-ink">{phase.email}</span>. Abrilo para entrar, desde este u otro dispositivo.
               </p>
               <button type="button" onClick={() => setPhase({ kind: "form" })} className="mt-4 text-[13px] text-muted underline underline-offset-[3px] hover:text-ink">
                 Usar otro email
