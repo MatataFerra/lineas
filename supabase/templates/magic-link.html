@@ -1,0 +1,58 @@
+<!--
+  Plantilla del enlace mágico de Líneas.
+  Se pega en Supabase → Authentication → Emails → Magic Link (asunto: "Tu enlace para entrar a Líneas").
+  HTML de correo: tablas y estilos en línea, sin CSS externo ni SVG (Gmail y Outlook los ignoran).
+-->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Entrá a Líneas</title>
+  </head>
+  <body style="margin:0; padding:0; background-color:#f4f0e8;">
+    <div style="display:none; max-height:0; overflow:hidden; opacity:0;">Tu enlace para entrar a Líneas. Vence en una hora.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f4f0e8;">
+      <tr>
+        <td align="center" style="padding:40px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:480px;">
+            <!-- Marca -->
+            <tr>
+              <td style="padding:0 4px 24px 4px;">
+                <span style="display:inline-block; width:10px; height:10px; border-radius:5px; background-color:#c9402a; vertical-align:middle;"></span>
+                <span style="font-family:'Newsreader', Georgia, 'Times New Roman', serif; font-size:26px; letter-spacing:-0.01em; color:#1e1c19; vertical-align:middle; padding-left:8px;">Líneas</span>
+              </td>
+            </tr>
+            <!-- Tarjeta -->
+            <tr>
+              <td style="background-color:#fbf9f5; border:1px solid #dfd7ca; border-radius:16px; padding:32px 28px;">
+                <h1 style="margin:0; font-family:'Newsreader', Georgia, 'Times New Roman', serif; font-weight:400; font-size:30px; line-height:1.15; color:#1e1c19;">Tu enlace para entrar</h1>
+                <p style="margin:12px 0 0 0; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; font-size:15px; line-height:1.6; color:#635d54;">
+                  Tocá el botón para ingresar a Líneas y volver a tu biblioteca y tus búsquedas. Abrilo en el mismo navegador donde lo pediste.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;">
+                  <tr>
+                    <td align="center" bgcolor="#c9402a" style="border-radius:999px;">
+                      <a href="{{ .ConfirmationURL }}" style="display:inline-block; padding:14px 28px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; font-size:15px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:999px;">Entrar a Líneas</a>
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin:28px 0 0 0; padding-top:20px; border-top:1px solid #dfd7ca; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; font-size:13px; line-height:1.6; color:#635d54;">
+                  El enlace vence en una hora y sirve una sola vez. Si no pediste entrar, ignorá este correo: nadie puede ingresar sin él.
+                </p>
+              </td>
+            </tr>
+            <!-- Pie -->
+            <tr>
+              <td style="padding:24px 4px 0 4px; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; font-size:12px; line-height:1.6; color:#635d54;">
+                Líneas · recorridos entre libros
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
