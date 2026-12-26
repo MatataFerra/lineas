@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ExploreScreen } from "@/features/explore/explore-screen";
@@ -8,10 +8,16 @@ export function generateStaticParams() {
   return RINCONES.map((r) => ({ slug: r.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
   const rincon = rinconBySlug((await params).slug);
   if (!rincon) return { title: "Explorar · Líneas" };
-  return { title: `${rincon.title} · Explorar · Líneas`, description: rincon.intro, openGraph: { title: rincon.title, description: rincon.intro } };
+  // Next reemplaza openGraph entero: se extiende el del layout para no perder la imagen ni el nombre del sitio.
+  const { openGraph } = await parent;
+  return {
+    title: `${rincon.title} · Explorar · Líneas`,
+    description: rincon.intro,
+    openGraph: { ...openGraph, title: rincon.title, description: rincon.intro },
+  };
 }
 
 export default function Page({ params }: { params: Promise<{ slug: string }> }) {
