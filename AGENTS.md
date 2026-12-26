@@ -43,3 +43,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - **Accesibilidad (A11y):** Todo elemento interactivo debe poseer estados `:focus-visible` claros, etiquetas `aria-label` en botones con íconos y contraste suficiente en texto.
 - **Componentes Atómicos:** Separa la lógica de presentación de la lógica de datos. Usa componentes pequeños, reutilizables y limpios.
 - **Micro-interacciones:** Agrega transiciones suaves (`transition-colors duration-200`, `active:scale-95`) para feedback inmediato de usuario.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
